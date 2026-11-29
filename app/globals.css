@@ -158,3 +158,20 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
   border-radius: 8px;
   margin-bottom: 6px;
 }
+
+.library-brand-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.library-brand-card img { display: block; width: 100%; height: auto; }
+.library-brand-card > div { padding: clamp(16px, 3vw, 32px); }
+.library-brand-card h3, .library-resources h3 { margin: 0 0 6px; }
+.library-brand-card span, .library-resources span { color: var(--blue); }
+@media (max-width: 650px) {
+  .library-brand-card { grid-template-columns: 1fr; }
+}

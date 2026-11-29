@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import danceTutorial from "../campaign-assets/dance-tutorial.webp";
 import danceSample from "../campaign-assets/dance-sample.webp";
+import localKeyVisual from "../campaign-assets/local-key-visual.webp";
 import mediaCover from "../campaign-assets/handbook-media.webp";
 import educationCover from "../campaign-assets/handbook-education.webp";
 import students from "../campaign-assets/students.webp";
@@ -87,7 +88,23 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       {section==="dao-tao" && <TrainingPortal />}
       {section==="thu-vien" && <>
         <h2>Kho tài liệu truyền thông</h2>
-        <div className="content-grid">{["Bộ nhận diện","Infographic và poster","Video truyền thông","Ảnh hoạt động","Cẩm nang và học liệu","Đại sứ chiến dịch"].map(t=><div className="info-card" key={t}><h3>{t}</h3><p>Tài nguyên sẽ được cán bộ lựa chọn, kiểm tra quyền sử dụng và phê duyệt trước khi phát hành.</p></div>)}</div>
+        <a className="library-brand-card" href={official.brand}>
+          <Image src={localKeyVisual} alt="" unoptimized />
+          <div><h3>Bộ nhận diện chiến dịch</h3><span>Mở hình chủ đạo dành cho địa phương ↗</span></div>
+        </a>
+        <div className="content-grid library-resources">
+          {[
+            {title: "Infographic và poster", href: "https://khongmotminh.vn/#tai-lieu", action: "Xem tài liệu trên website chiến dịch"},
+            {title: "Video truyền thông", href: "/lan-toa", action: "Xem video mẫu và hướng dẫn Lướt Chạm"},
+            {title: "Cẩm nang và học liệu", href: "/cam-nang", action: "Đọc cẩm nang truyền thông và giáo dục"},
+            {title: "Đại sứ chiến dịch", href: "https://khongmotminh.vn/#dai-su", action: "Gặp gỡ các đại sứ Không Một Mình"},
+            {title: "Ảnh hoạt động tại Điện Biên", href: "/hoat-dong", action: "Xem hoạt động đã công bố"}
+          ].map(({title, href, action}) => (
+            <Link className="feature-card" key={href} href={href}>
+              <h3>{title}</h3><span>{action} →</span>
+            </Link>
+          ))}
+        </div>
         <ApprovedMedia />
         <p><External href="https://khongmotminh.vn/#tai-lieu">Tài liệu trên website chính thức của chiến dịch</External></p>
         <p><External href={official.mediaFolder}>Kho tư liệu nguồn của chiến dịch</External></p>
