@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import campaignFrame from "../app/campaign-assets/avatar-frame.webp";
 import { official } from "@/lib/site";
 
 const SIZE = 600;
@@ -23,10 +24,21 @@ export function AvatarFrame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{x:number;y:number}|null>(null);
   const [photo, setPhoto] = useState<HTMLImageElement|null>(null);
-  const [frame, setFrame] = useState<HTMLImageElement|null>(null);
+  const [customFrame, setFrame] = useState<HTMLImageElement|null>(null);
+  const [defaultFrame, setDefaultFrame] = useState<HTMLImageElement|null>(null);
+  const [frameError, setFrameError] = useState(false);
+  const frame = customFrame ?? defaultFrame;
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({x:0,y:0});
   const [message,setMessage] = useState("");
+
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setDefaultFrame(image);
+    image.onerror = () => setFrameError(true);
+    image.src = campaignFrame.src;
+    return () => { image.onload = null; image.onerror = null; };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -73,18 +85,19 @@ export function AvatarFrame() {
 
   return (
     <section className="content-section">
-      <h2>Tạo Avatar Frame tại trình duyệt</h2>
+      <h2>Tạo ảnh đại diện chiến dịch</h2>
       <p>Ảnh cá nhân được xử lý cục bộ. Website không tải ảnh của bạn lên máy chủ.</p>
       <div className="content-grid">
         <div className="info-card">
           <label className="field">1. Chọn ảnh cá nhân<input type="file" accept="image/*" onChange={e=>void selectPhoto(e.target.files?.[0])}/></label>
-          <label className="field">2. Chọn khung PNG chính thức<input type="file" accept="image/png" onChange={e=>void selectFrame(e.target.files?.[0])}/></label>
+          {frameError && !customFrame && <p role="alert">Chưa tải được khung. Bạn có thể mở khung gốc trên Drive và chọn tệp PNG bên dưới.</p>}
+          <label className="field">Đổi khung PNG (tùy chọn)<input type="file" accept="image/png" onChange={e=>void selectFrame(e.target.files?.[0])}/></label>
           <p><a href={official.frame} target="_blank" rel="noreferrer">Mở khung chiến dịch gốc trên Drive ↗</a></p>
-          <label className="field">3. Điều chỉnh độ phóng to: {Math.round(scale*100)}%<input type="range" min="100" max="300" value={scale*100} onChange={e=>setScale(Number(e.target.value)/100)}/></label>
-          <p>Kéo trên ảnh xem trước để căn vị trí. Cần dùng khung PNG chính thức để xuất bản nhận diện.</p>
+          <label className="field">2. Điều chỉnh độ phóng to: {Math.round(scale*100)}%<input type="range" min="100" max="300" value={scale*100} onChange={e=>setScale(Number(e.target.value)/100)}/></label>
+          <p>Kéo ảnh trong khung để căn vị trí trước khi lưu.</p>
           <div className="button-row">
-            <button className="button button-blue" onClick={()=>exportImage("image/png")}>Lưu PNG</button>
-            <button className="button button-outline" onClick={()=>exportImage("image/jpeg")}>Lưu JPG</button>
+            <button className="button button-blue" disabled={!photo || !frame} onClick={()=>exportImage("image/png")}>Lưu PNG</button>
+            <button className="button button-outline" disabled={!photo || !frame} onClick={()=>exportImage("image/jpeg")}>Lưu JPG</button>
             <button className="button button-outline" onClick={()=>{setScale(1);setOffset({x:0,y:0});}}>Căn giữa</button>
           </div>
           <p role="status">{message}</p>
