@@ -34,6 +34,7 @@ function External({href,children}:{href:string;children:React.ReactNode}) {
 const sectionArtwork = new Map([
   ["lan-toa", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
   ["hoat-dong", { image: localKeyVisual, alt: "Hình nhận diện Không Một Mình dành cho hoạt động tại địa phương" }],
+  ["an-toan-mang", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
   ["thu-vien", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
 ]);
 
@@ -135,8 +136,16 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       </>}
       {section==="an-toan-mang" && <>
         <h2>Nhận diện 5 nhóm nguy cơ</h2><div className="content-grid">{risks.map(r=><div className="info-card" key={r.title}><h3>{r.title}</h3><p>{r.body}</p></div>)}</div>
-        <h2>5 bước tìm sự an toàn</h2><div className="step-list">{["Dừng lại","Không lan truyền","Lưu thông tin tham chiếu an toàn","Báo cáo","Chia sẻ với người lớn tin cậy"].map(t=><span key={t}>{t}</span>)}</div>
+        <h2>5 bước tìm sự an toàn</h2>
+        <ol className="step-list">
+          <li>Dừng lại</li>
+          <li>Không lan truyền</li>
+          <li>Ghi lại đường dẫn hoặc tên tài khoản</li>
+          <li>Báo cáo trên nền tảng</li>
+          <li>Chia sẻ với người lớn tin cậy</li>
+        </ol>
         <div className="notice notice-warning">Không tải xuống, lưu hoặc chuyển tiếp hình ảnh xâm hại trẻ em. Hãy báo cáo cho cơ quan có thẩm quyền hoặc người lớn đáng tin cậy.</div>
+        <div className="button-row"><Link className="button button-blue" href="/ho-tro">Tìm nơi hỗ trợ</Link><Link className="button" href="/cam-nang">Đọc cẩm nang chiến dịch</Link></div>
       </>}
       {section==="quiz" && <QuizPractice />}
       {section==="ho-tro" && <>
