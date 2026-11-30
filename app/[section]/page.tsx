@@ -34,6 +34,7 @@ function External({href,children}:{href:string;children:React.ReactNode}) {
 const sectionArtwork = new Map([
   ["lan-toa", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
   ["hoat-dong", { image: localKeyVisual, alt: "Hình nhận diện Không Một Mình dành cho hoạt động tại địa phương" }],
+  ["ho-tro", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
   ["quiz", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
   ["an-toan-mang", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
   ["thu-vien", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
@@ -150,8 +151,21 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       </>}
       {section==="quiz" && <QuizPractice />}
       {section==="ho-tro" && <>
-        <div className="content-grid"><div className="info-card"><h2>Tổng đài quốc gia bảo vệ trẻ em</h2><p style={{fontSize:50,color:"#2B00D0",fontWeight:900,margin:"10px 0"}}>111</p><p>Miễn phí, tiếp nhận 24/7. Đối với tình huống cần trợ giúp ngay, sử dụng kênh chính thức.</p><div className="button-row"><a className="button button-blue" href="tel:111">Gọi 111</a><External href={official.hotline}>Trang thông tin tổng đài</External></div></div>
-        <div className="info-card"><h2>Biểu mẫu hỗ trợ riêng tư</h2><div className="notice notice-warning">Chưa kích hoạt tiếp nhận tình huống thực tế. Cần có nhân sự phụ trách, quy trình bảo mật và điều phối hỗ trợ trước khi mở biểu mẫu ẩn danh.</div><button className="button button-blue" disabled>Gửi yêu cầu (chưa kích hoạt)</button></div></div>
+        <div className="content-grid">
+          <section className="info-card">
+            <h2>Tổng đài quốc gia bảo vệ trẻ em</h2>
+            <p>Gọi 111 nếu em cần được tư vấn hoặc nếu bạn biết một trẻ đang có nguy cơ bị xâm hại. Tổng đài nhận cuộc gọi miễn phí suốt ngày đêm.</p>
+            <div className="button-row">
+              <a className="button button-blue" href="tel:111">Gọi Tổng đài 111</a>
+              <External href={official.hotline}>Website Tổng đài 111</External>
+            </div>
+          </section>
+          <section className="info-card">
+            <h2>Hỗ trợ khi gặp sự cố trên mạng</h2>
+            <p>Bản thử nghiệm tại Điện Biên chưa tiếp nhận yêu cầu hỗ trợ qua biểu mẫu. Nếu cần báo tin về trẻ em, bạn có thể gọi trực tiếp tới 111.</p>
+            <Link href="/an-toan-mang">Xem 5 bước tìm sự an toàn trên mạng →</Link>
+          </section>
+        </div>
       </>}
       {section==="admin" && <>
         <h2>Không gian quản trị nội bộ</h2>
