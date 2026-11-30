@@ -95,7 +95,20 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
           <Link className="feature-card" href="/thu-vien"><h3>Bộ nhận diện chiến dịch</h3><span>Tìm hình chủ đạo dùng cho hoạt động tại địa phương →</span></Link>
         </div>
       </>}
-      {section==="dao-tao" && <TrainingPortal />}
+      {section==="dao-tao" && <>
+        <section aria-labelledby="training-handbook">
+          <h2 id="training-handbook">Tài liệu dành cho giảng viên</h2>
+          <a className="training-handbook" href={official.educationHandbook}>
+            <Image src={educationCover} alt="" unoptimized />
+            <div>
+              <h3>Cẩm nang giáo dục</h3>
+              <p>Tài liệu của chiến dịch Không Một Mình dành cho người chuẩn bị buổi học về an toàn trực tuyến.</p>
+              <span>Đọc bản PDF trên Google Drive →</span>
+            </div>
+          </a>
+        </section>
+        <TrainingPortal />
+      </>}
       {section==="thu-vien" && <>
         <h2>Kho tài liệu truyền thông</h2>
         <a className="library-brand-card" href={official.brand}>
