@@ -2,10 +2,10 @@ import { getPublishedActivities } from "@/lib/server/public-content";
 import { isDatabaseConfigured } from "@/lib/server/db";
 
 export async function PublishedActivities({ featured = false }: { featured?: boolean }) {
-  if (!isDatabaseConfigured()) return <div className="empty-state">Cơ sở dữ liệu nội dung chưa được cấu hình. Danh sách sẽ chỉ hiển thị hoạt động đã công bố khi có dữ liệu được duyệt.</div>;
+  if (!isDatabaseConfigured()) return <div className="empty-state">Bản xem trước hiện chưa có danh sách hoạt động tại Điện Biên.</div>;
   try {
     const data = await getPublishedActivities({ limit: featured ? 4 : 12 });
-    if (data.items.length === 0) return <div className="empty-state">Chưa có hoạt động được công bố. Không hiển thị sự kiện và số liệu giả.</div>;
+    if (data.items.length === 0) return <div className="empty-state">Chưa có hoạt động nào được công bố tại Điện Biên.</div>;
     return <div className="content-grid" aria-label="Hoạt động đã công bố">
       {data.items.map(item => <article className="info-card" key={item.id}>
         <span className="section-kicker">{item.organization}</span>

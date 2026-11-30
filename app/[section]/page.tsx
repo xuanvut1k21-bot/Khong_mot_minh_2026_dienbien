@@ -31,16 +31,22 @@ function External({href,children}:{href:string;children:React.ReactNode}) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a>;
 }
 
+const sectionArtwork = new Map([
+  ["lan-toa", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
+  ["hoat-dong", { image: localKeyVisual, alt: "Hình nhận diện Không Một Mình dành cho hoạt động tại địa phương" }],
+  ["thu-vien", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
+]);
+
 export default async function SectionPage({params}:{params:Promise<{section:string}>}) {
   const {section}=await params;
   const info=sections.find(s=>s.path==="/"+section);
   if(!info)notFound();
-  const artwork = section === "lan-toa" ? students : section === "thu-vien" ? slogan : null;
+  const artwork = sectionArtwork.get(section);
   return <main>
     <section className="page-hero">
       <div className={artwork ? "container section-art-header" : "container"}>
         <div><span className="eyebrow">KHÔNG MỘT MÌNH 2026 · ĐIỆN BIÊN</span><h1>{info.title}</h1><p>{info.description}</p></div>
-        {artwork && <Image className="section-art-image" src={artwork} alt={section === "lan-toa" ? "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" : "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến"} unoptimized />}
+        {artwork && <Image className="section-art-image" src={artwork.image} alt={artwork.alt} unoptimized />}
       </div>
     </section>
     <div className="container content-section content-width">
@@ -83,7 +89,11 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       {section==="hoat-dong" && <>
         <h2>Hoạt động hưởng ứng tại Điện Biên</h2>
         <PublishedActivities />
-        <div className="notice">Chỉ hiển thị hoạt động đã công bố. Số liệu kết quả phải được xác minh trước khi hiển thị.</div>
+        <h2>Tư liệu tổ chức hoạt động</h2>
+        <div className="content-grid">
+          <Link className="feature-card" href="/lan-toa"><h3>Điệu nhảy Lướt Chạm</h3><span>Xem video mẫu và tập theo hướng dẫn →</span></Link>
+          <Link className="feature-card" href="/thu-vien"><h3>Bộ nhận diện chiến dịch</h3><span>Tìm hình chủ đạo dùng cho hoạt động tại địa phương →</span></Link>
+        </div>
       </>}
       {section==="dao-tao" && <TrainingPortal />}
       {section==="thu-vien" && <>
