@@ -34,6 +34,7 @@ function External({href,children}:{href:string;children:React.ReactNode}) {
 const sectionArtwork = new Map([
   ["lan-toa", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
   ["hoat-dong", { image: localKeyVisual, alt: "Hình nhận diện Không Một Mình dành cho hoạt động tại địa phương" }],
+  ["quiz", { image: students, alt: "Ba bạn trẻ cùng chụp ảnh bằng điện thoại" }],
   ["an-toan-mang", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
   ["thu-vien", { image: slogan, alt: "Kết nối không tổn thương – Phòng chống xâm hại trực tuyến" }],
 ]);

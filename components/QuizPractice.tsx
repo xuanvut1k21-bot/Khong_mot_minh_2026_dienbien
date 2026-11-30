@@ -51,6 +51,7 @@ export function QuizPractice() {
   const [questions,setQuestions]=useState<Question[]>([]);
   const [index,setIndex]=useState(0);
   const [score,setScore]=useState(0);
+  const [missed,setMissed]=useState<Question[]>([]);
   const [remaining,setRemaining]=useState(15);
   const startAt=useRef(0);
   const inFlight=useRef(false);
@@ -63,6 +64,7 @@ export function QuizPractice() {
     if(answer===question.correct && spent<15000){
       setScore(old=>old+(spent<=5000?3:spent<=10000?2:1));
     }
+    else setMissed(previous=>[...previous,question]);
     if(index>=questions.length-1){setStatus("finished");}
     else{startAt.current=Date.now();setIndex(old=>old+1);}
     setTimeout(()=>{inFlight.current=false;},0);
@@ -80,14 +82,14 @@ export function QuizPractice() {
 
   function begin(){
     setQuestions(shuffled(level==="basic"?basic:advanced));
-    setIndex(0);setScore(0);setRemaining(15);
+    setIndex(0);setScore(0);setMissed([]);setRemaining(15);
     inFlight.current=false;startAt.current=Date.now();setStatus("playing");
   }
 
   return (
     <section className="content-section">
-      <h2>Thử giao diện Quiz – Quà</h2>
-      <div className="notice notice-warning"><strong>Bản chơi thử:</strong> Bộ câu hỏi minh họa chưa phải ngân hàng 60 câu/mức độ đã thẩm định. Điểm tính tại thiết bị, không lưu máy chủ, không tính xếp hạng hoặc giải thưởng.</div>
+      <h2>Luyện tập an toàn mạng</h2>
+      <div className="notice notice-warning"><strong>Bản chơi thử:</strong> Điểm chỉ hiển thị trên thiết bị của bạn. Lượt luyện tập không dùng để xếp hạng hay trao quà.</div>
       <div className="demo-panel">
         {status==="ready" && <>
           <label className="field">Chọn mức độ
@@ -107,7 +109,13 @@ export function QuizPractice() {
         {status==="finished" && <>
           <h3 className="quiz-question">Hoàn thành lượt chơi thử!</h3>
           <p className="quiz-leaderboard-score">Điểm: {score}/45</p>
-          <p>Chưa có bảng xếp hạng thật. Khi triển khai chính thức, việc bấm giờ, tính điểm và xếp hạng phải diễn ra tại máy chủ.</p>
+          <p>Bạn trả lời đúng {questions.length-missed.length}/{questions.length} câu.</p>
+          {missed.length>0 && <details>
+            <summary>Xem đáp án cho {missed.length} câu sai hoặc hết giờ</summary>
+            <ol>{missed.map(question=><li key={question.text}>
+              <p><strong>{question.text}</strong><br />{question.options[question.correct]}</p>
+            </li>)}</ol>
+          </details>}
           <button className="button button-blue" onClick={begin}>Chơi lại</button>
           <button className="button button-outline" style={{marginLeft:10}} onClick={()=>setStatus("ready")}>Đổi mức độ</button>
         </>}
