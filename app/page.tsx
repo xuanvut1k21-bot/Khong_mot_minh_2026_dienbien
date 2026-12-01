@@ -28,7 +28,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="container main-section">
-        <div className="section-heading"><div><span className="section-kicker">KHÁM PHÁ</span><h2>Đồng hành cùng chiến dịch</h2></div><p>9 phân hệ chuyên đề và không gian quản trị tách biệt.</p></div>
+        <div className="section-heading"><div><span className="section-kicker">KHÁM PHÁ</span><h2>Đồng hành cùng chiến dịch</h2></div></div>
         <div className="card-grid">
           {sections.filter(s=>s.path!=="/admin").map((s) => (
             <Link className="feature-card" href={s.path} key={s.path}>
