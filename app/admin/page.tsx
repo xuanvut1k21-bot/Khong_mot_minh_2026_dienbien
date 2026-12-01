@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+import localKeyVisual from "../campaign-assets/local-key-visual.webp";
 import { currentAdminSession, authConfigured } from "@/lib/server/admin-security";
 import { getDatabasePool } from "@/lib/server/db";
 
@@ -13,15 +16,23 @@ export default async function AdminPage() {
 
   return <main>
     <section className="page-hero">
-      <div className="container">
-        <span className="eyebrow">KHU VỰC NỘI BỘ · KHÔNG MỘT MÌNH 2026</span>
-        <h1>Quản trị và thống kê</h1>
-        <p>Chỉ cán bộ được cấp tài khoản và phân quyền mới truy cập chức năng quản trị.</p>
+      <div className="container section-art-header">
+        <div>
+          <span className="eyebrow">KHU VỰC NỘI BỘ · KHÔNG MỘT MÌNH 2026</span>
+          <h1>Quản trị và thống kê</h1>
+          <p>Chỉ cán bộ được cấp tài khoản và phân quyền mới truy cập chức năng quản trị.</p>
+        </div>
+        <Image className="section-art-image" src={localKeyVisual} alt="" unoptimized />
       </div>
     </section>
     <div className="container content-section">
       {!configured && <div className="notice notice-warning">
-        Đăng nhập quản trị chưa được cấu hình. Chưa thể truy cập hồ sơ hoặc nhập dữ liệu.
+        <strong>Đăng nhập quản trị chưa mở.</strong>
+        <p>Bạn vẫn có thể xem các hoạt động đã công bố và tài liệu của chiến dịch Điện Biên.</p>
+        <div className="button-row">
+          <Link className="button button-blue" href="/hoat-dong">Xem hoạt động hưởng ứng</Link>
+          <Link className="button button-outline" href="/thu-vien">Mở thư viện truyền thông</Link>
+        </div>
       </div>}
       {configured && !admin && <div className="demo-panel">
         <h2>Đăng nhập dành cho cán bộ</h2>
