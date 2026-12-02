@@ -1,19 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
+import campaignVisual from "@/app/campaign-assets/local-key-visual.webp";
 import speech from "@/app/campaign-assets/muong-ang-phat-bieu.webp";
 import { getPublishedActivities } from "@/lib/server/public-content";
 import { isDatabaseConfigured } from "@/lib/server/db";
 
 export async function PublishedActivities({ featured = false }: { featured?: boolean }) {
   return <>
-    <Link className="training-handbook" href="/hoat-dong/muong-ang-noi-tru">
-      <Image src={speech} alt="" unoptimized />
-      <div>
-        <time dateTime="2026-11-30">30/11/2026</time>
-        <h3>Mường Ảng khởi động chiến dịch “Không Một Mình” tại trường nội trú</h3>
-        <span>Đọc bài và xem ảnh →</span>
-      </div>
-    </Link>
+    {[
+      { path: "/hoat-dong/muong-ang-noi-tru", image: speech, date: "2026-11-30", displayDate: "30/11/2026", title: "Mường Ảng khởi động chiến dịch “Không Một Mình” tại trường nội trú" },
+      { path: "/hoat-dong/si-pa-phin", image: campaignVisual, date: "2026-10-26", displayDate: "26/10/2026", title: "Hơn 1.000 học sinh Si Pa Phìn học cách tự bảo vệ trên mạng" }
+    ].map(({ path, image, date, displayDate, title }) => (
+      <Link className="training-handbook" href={path} key={path}>
+        <Image src={image} alt="" unoptimized />
+        <div>
+          <time dateTime={date}>{displayDate}</time>
+          <h3>{title}</h3>
+          <span>Đọc bài →</span>
+        </div>
+      </Link>
+    ))}
     {isDatabaseConfigured() && <DatabaseActivities featured={featured} />}
   </>;
 }
