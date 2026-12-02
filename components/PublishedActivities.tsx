@@ -1,11 +1,27 @@
+import Image from "next/image";
+import Link from "next/link";
+import speech from "@/app/campaign-assets/muong-ang-phat-bieu.webp";
 import { getPublishedActivities } from "@/lib/server/public-content";
 import { isDatabaseConfigured } from "@/lib/server/db";
 
 export async function PublishedActivities({ featured = false }: { featured?: boolean }) {
-  if (!isDatabaseConfigured()) return <div className="empty-state">Bản xem trước hiện chưa có danh sách hoạt động tại Điện Biên.</div>;
+  return <>
+    <Link className="training-handbook" href="/hoat-dong/muong-ang-noi-tru">
+      <Image src={speech} alt="" unoptimized />
+      <div>
+        <time dateTime="2026-11-30">30/11/2026</time>
+        <h3>Mường Ảng khởi động chiến dịch “Không Một Mình” tại trường nội trú</h3>
+        <span>Đọc bài và xem ảnh →</span>
+      </div>
+    </Link>
+    {isDatabaseConfigured() && <DatabaseActivities featured={featured} />}
+  </>;
+}
+
+async function DatabaseActivities({ featured }: { featured: boolean }) {
   try {
     const data = await getPublishedActivities({ limit: featured ? 4 : 12 });
-    if (data.items.length === 0) return <div className="empty-state">Chưa có hoạt động nào được công bố tại Điện Biên.</div>;
+    if (data.items.length === 0) return null;
     return <div className="content-grid" aria-label="Hoạt động đã công bố">
       {data.items.map(item => <article className="info-card" key={item.id}>
         <span className="section-kicker">{item.organization}</span>
