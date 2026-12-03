@@ -44,7 +44,12 @@ export default function HomePage() {
       </section>
       <section className="container main-section split-callout">
         <div><Image className="campaign-students" src={campaignStudents} alt="Ba bạn trẻ chụp ảnh cùng nhau" unoptimized /><span className="section-kicker">KỸ NĂNG AN TOÀN MẠNG</span><h2>Không một mình trước các nguy cơ trực tuyến</h2><p>Nhận diện các hình thức tiếp xúc, nội dung, hành vi, lừa đảo và giả mạo bằng AI.</p><Link className="button button-blue" href="/an-toan-mang">Góc an toàn mạng</Link></div>
-        <div><span className="section-kicker">TƯ LIỆU CHIẾN DỊCH</span><h2>Thông tin từ nguồn chính thức</h2><p>Sử dụng Key Visual và tài liệu đã được cung cấp; không tự chỉnh sửa biểu trưng nhận diện.</p><a className="button button-outline" href={official.brand} target="_blank" rel="noreferrer">Xem Key Visual gốc ↗</a></div>
+        <div>
+          <h2>Chiến dịch tại Điện Biên</h2>
+          <p>Công an tỉnh làm đầu mối triển khai chiến dịch. Qua hoạt động “5 phút cùng em” và các buổi tập huấn, gia đình và nhà trường cùng giúp trẻ nhận biết nguy cơ khi sử dụng mạng.</p>
+          <p><a href="https://svhttdl.dienbien.gov.vn/portal/pages/2026-10-30/Dien-Bien-trien-khai-Chien-dich-Khong-Mot-Minh-2021.aspx">Đọc bài giới thiệu của Sở Văn hóa, Thể thao và Du lịch Điện Biên</a> · <time dateTime="2026-10-30">30/10/2026</time></p>
+          <a className="button button-outline" href={official.brand} target="_blank" rel="noreferrer">Xem hình nhận diện gốc ↗</a>
+        </div>
       </section>
       <section className="container main-section hotline-panel"><div><span className="section-kicker">KẾT NỐI HỖ TRỢ</span><h2>Tổng đài quốc gia bảo vệ trẻ em: 111</h2><p>Đường dây hỗ trợ miễn phí 24/7. Website không thay thế kênh khẩn cấp.</p></div><a className="button button-blue" href="tel:111">Gọi 111</a></section>
     </main>
