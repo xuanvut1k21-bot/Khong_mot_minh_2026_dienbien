@@ -114,6 +114,11 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
               <span>Đọc bản PDF trên Google Drive →</span>
             </div>
           </a>
+          <section className="info-card">
+            <h3>Triển khai chiến dịch tại trường học</h3>
+            <p>Trung tâm GDNN–GDTX Điện Biên giới thiệu cách phối hợp tổ chức tập huấn cho giáo viên và học sinh theo Công văn 4956/SGDĐT-GDMNPT ngày 28/10/2026 của Sở Giáo dục và Đào tạo.</p>
+            <External href="https://gdnn-gdtx.edu.vn/tin-tuc/ke-hoach-hoat-dong/trien-khai-chien-dich-khong-mot-minh-nam-2026-ket-noi-khong-ton-thuong-111.html">Đọc hướng dẫn và công văn đính kèm</External>
+          </section>
         </section>
         <TrainingPortal />
       </>}
