@@ -9,6 +9,7 @@ export async function PublishedActivities({ featured = false }: { featured?: boo
   return <>
     {[
       { path: "/hoat-dong/muong-ang-noi-tru", image: speech, date: "2026-11-30", displayDate: "30/11/2026", title: "Mường Ảng khởi động chiến dịch “Không Một Mình” tại trường nội trú" },
+      { path: "/hoat-dong/thanh-yen", image: campaignVisual, date: "2026-11-10", displayDate: "10/11/2026", title: "Thanh Yên phát động chiến dịch “Không Một Mình” tại trường nội trú" },
       { path: "/hoat-dong/si-pa-phin", image: campaignVisual, date: "2026-10-26", displayDate: "26/10/2026", title: "Hơn 1.000 học sinh Si Pa Phìn học cách tự bảo vệ trên mạng" }
     ].map(({ path, image, date, displayDate, title }) => (
       <Link className="training-handbook" href={path} key={path}>
