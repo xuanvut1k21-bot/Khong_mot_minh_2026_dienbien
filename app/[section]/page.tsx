@@ -73,7 +73,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
         </div>
         <AvatarFrame />
       </>}
-      {section==="cam-nang" && (
+      {section==="cam-nang" && <>
         <div className="content-grid handbook-grid">
           {[
             {title: "Cẩm nang truyền thông", cover: mediaCover, href: official.mediaHandbook},
@@ -88,7 +88,12 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
             </a>
           ))}
         </div>
-      )}
+        <section className="info-card">
+          <h2>Hướng dẫn từ Trung tâm GDNN–GDTX Điện Biên</h2>
+          <p>Bản tóm tắt ngày <time dateTime="2026-10-29">29/10/2026</time> giúp học sinh, phụ huynh và giáo viên nhận biết dấu hiệu bị ép buộc trên mạng, tìm người hỗ trợ và giúp bạn bè khi gặp tình huống tương tự.</p>
+          <External href="https://gdnn-gdtx.edu.vn/tin-tuc/chuyen-doi-so/cam-nang-ket-noi-khong-ton-thuong-nhan-dien-va-xu-ly-khi-gap-xam-hai-truc-tuyen-112.html">Đọc 5 bước xử lý khi gặp xâm hại trực tuyến</External>
+        </section>
+      </>}
       {section==="hoat-dong" && <>
         <h2>Hoạt động hưởng ứng tại Điện Biên</h2>
         <PublishedActivities />
