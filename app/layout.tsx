@@ -12,5 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="vi"><body><SiteHeader />{children}<SiteFooter /></body></html>;
+  return (
+    <html lang="vi">
+      <body>
+        <a className="skip-link" href="#noi-dung-chinh">Đến nội dung chính</a>
+        <SiteHeader />
+        <div id="noi-dung-chinh" tabIndex={-1}>{children}</div>
+        <SiteFooter />
+      </body>
+    </html>
+  );
 }

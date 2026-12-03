@@ -5,6 +5,22 @@ body{margin:0;background:var(--offwhite);color:var(--ink);font-family:Arial,"Seg
 button,input,select,textarea{font:inherit}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 100;
+  transform: translateY(calc(-100% - 1rem));
+  padding: .65rem 1rem;
+  background: white;
+  color: var(--blue);
+  font-weight: 700;
+  border-radius: .5rem;
+}
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 .container{width:min(1160px,calc(100% - 36px));margin:0 auto}
 .site-header{background:white;border-bottom:1px solid var(--line)}
 .header-main{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
