@@ -92,8 +92,9 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .home-page .feature-card p,
 .home-page .info-card p,
 .home-page .split-callout p,
-.home-page .empty-state {
-  font-size: 1rem;
+.home-page .empty-state,
+.home-page .hotline-panel p {
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 .home-page .feature-card h3,
@@ -106,7 +107,8 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 }
 .home-page .eyebrow,
 .home-page .section-kicker {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
 }
 
 .campaign-brand-mark {
