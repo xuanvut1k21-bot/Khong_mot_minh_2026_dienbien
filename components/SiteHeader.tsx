@@ -7,19 +7,31 @@ import { sections } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const nav = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
   const activePath = "/" + pathname.split("/")[1];
 
-  useEffect(() => {
-    const bar = nav.current;
-    const active = bar?.querySelector<HTMLElement>("[aria-current]");
-    if (!bar || !active) return;
-    const bounds = bar.getBoundingClientRect();
-    const item = active.getBoundingClientRect();
-    if (item.left < bounds.left || item.right > bounds.right) {
-      bar.scrollLeft += item.left - bounds.left - (bar.clientWidth - item.width) / 2;
-    }
-  }, [activePath]);
+  const currentLabel = sections.find(section => section.path === activePath)?.short ?? "Trang chủ";
+
+  function closeMenu() {
+    if (menu.current) menu.current.open = false;
+  }
+
+  useEffect(closeMenu, [pathname]);
+
+  const links = (
+    <>
+      <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Trang chủ</Link>
+      {sections.map(section => (
+        <Link
+          key={section.path}
+          href={section.path}
+          aria-current={pathname === section.path ? "page" : activePath === section.path ? "location" : undefined}
+        >
+          {section.short}
+        </Link>
+      ))}
+    </>
+  );
 
   return (
     <header className="site-header">
@@ -31,10 +43,27 @@ export function SiteHeader() {
         <a className="header-hotline" href="tel:111">Tổng đài bảo vệ trẻ em <strong>111</strong></a>
       </div>
       <nav className="site-nav" aria-label="Danh mục chính">
-        <div className="container nav-scroll" ref={nav}>
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Trang chủ</Link>
-          {sections.map((s) => <Link href={s.path} key={s.path} aria-current={pathname === s.path ? "page" : activePath === s.path ? "location" : undefined}>{s.short}</Link>)}
-        </div>
+        <div className="container desktop-nav">{links}</div>
+        <details
+          className="container mobile-nav"
+          ref={menu}
+          onKeyDown={event => {
+            if (event.key === "Escape" && event.currentTarget.open) {
+              closeMenu();
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
+          <summary>
+            <span>Danh mục</span>
+            <span className="current-section">{currentLabel}</span>
+          </summary>
+          <div className="mobile-links" onClick={event => {
+            if (event.target instanceof Element && event.target.closest("a")) closeMenu();
+          }}>
+            {links}
+          </div>
+        </details>
       </nav>
     </header>
   );
