@@ -10,17 +10,18 @@ export type Section = {
   short: string;
   icon: string;
   description: string;
+  action?: string;
 };
 
 export const sections: Section[] = [
-  { path: "/lan-toa", title: "Lan tỏa chiến dịch", short: "Lan tỏa", icon: "◉", description: "Dance Challenge Lướt Chạm và công cụ Avatar Frame tại trình duyệt." },
-  { path: "/cam-nang", title: "Cẩm nang 2026", short: "Cẩm nang", icon: "▤", description: "Đọc hai cẩm nang chính thức; triển khai đọc theo chương sau khi đối chiếu PDF." },
-  { path: "/hoat-dong", title: "Các hoạt động hưởng ứng", short: "Hoạt động", icon: "▦", description: "Tin bài, lịch và kết quả đã được cán bộ quản trị phê duyệt." },
-  { path: "/dao-tao", title: "Đào tạo giảng viên nguồn", short: "Đào tạo", icon: "▣", description: "9 phiên học, 2 khảo sát và bài kiểm tra cuối chương trình." },
-  { path: "/thu-vien", title: "Thư viện truyền thông", short: "Thư viện", icon: "▧", description: "Tư liệu chiến dịch và tài nguyên sử dụng đúng quyền." },
-  { path: "/an-toan-mang", title: "Góc an toàn mạng", short: "An toàn mạng", icon: "⬡", description: "Kiến thức và hướng dẫn xử lý tình huống trực tuyến." },
-  { path: "/quiz", title: "Quiz – Quà", short: "Quiz – Quà", icon: "★", description: "Hai mức độ chơi; bản thử không ghi kết quả chính thức." },
-  { path: "/ho-tro", title: "Kết nối – Hỗ trợ", short: "Hỗ trợ", icon: "♡", description: "Thông tin liên hệ hỗ trợ đáng tin cậy và Tổng đài 111." },
+  { path: "/lan-toa", title: "Lan tỏa chiến dịch", short: "Lan tỏa", icon: "◉", description: "Tập điệu nhảy Lướt Chạm theo video mẫu và tạo ảnh đại diện với khung của chiến dịch.", action: "Xem video và tạo ảnh" },
+  { path: "/cam-nang", title: "Cẩm nang 2026", short: "Cẩm nang", icon: "▤", description: "Đọc cẩm nang truyền thông, cẩm nang giáo dục và hướng dẫn xử lý khi gặp xâm hại trực tuyến.", action: "Chọn cẩm nang" },
+  { path: "/hoat-dong", title: "Các hoạt động hưởng ứng", short: "Hoạt động", icon: "▦", description: "Theo dõi các buổi tuyên truyền và hoạt động của thầy cô, học sinh tại Điện Biên.", action: "Xem hoạt động" },
+  { path: "/dao-tao", title: "Đào tạo giảng viên nguồn", short: "Đào tạo", icon: "▣", description: "Xem tài liệu tập huấn cho giáo viên. Bản xem trước chưa mở đăng ký, thi và khảo sát.", action: "Xem tài liệu tập huấn" },
+  { path: "/thu-vien", title: "Thư viện truyền thông", short: "Thư viện", icon: "▧", description: "Tìm bộ nhận diện, áp phích, video và hình ảnh để tổ chức hoạt động tại trường.", action: "Mở thư viện" },
+  { path: "/an-toan-mang", title: "Góc an toàn mạng", short: "An toàn mạng", icon: "⬡", description: "Nhận biết 5 nhóm nguy cơ trên mạng và tìm hiểu cách xử lý khi gặp tình huống bất an.", action: "Xem hướng dẫn" },
+  { path: "/quiz", title: "Đố vui an toàn mạng", short: "Đố vui", icon: "★", description: "Thử sức với câu hỏi an toàn mạng ở hai mức độ. Lượt chơi không dùng để xếp hạng hay trao quà.", action: "Chọn mức độ" },
+  { path: "/ho-tro", title: "Kết nối – Hỗ trợ", short: "Hỗ trợ", icon: "♡", description: "Tìm cách liên hệ Tổng đài 111 và các kênh hỗ trợ trẻ em.", action: "Xem kênh hỗ trợ" },
   { path: "/admin", title: "Quản trị – Thống kê", short: "Quản trị", icon: "⚙", description: "Quản lý nội dung, phân quyền và báo cáo dành cho cán bộ được chỉ định." }
 ];
 

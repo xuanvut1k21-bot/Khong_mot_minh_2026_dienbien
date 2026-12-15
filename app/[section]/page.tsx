@@ -69,7 +69,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
             </div>
             <External href={official.themeSong}>Bài hát chủ đề</External>
           </div>
-          <div className="info-card"><h2>Thư viện video đã duyệt</h2><div className="empty-state">Chưa có dữ liệu video do các đơn vị gửi đã được duyệt trong bản nền tảng.</div></div>
+          <div className="info-card"><h2>Thư viện video đã duyệt</h2><div className="empty-state">Chưa có video từ các đơn vị. Bạn có thể tập theo video mẫu của chiến dịch.</div></div>
         </div>
         <AvatarFrame />
       </>}
@@ -144,7 +144,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
         <ApprovedMedia />
         <p><External href="https://khongmotminh.vn/#tai-lieu">Tài liệu trên website chính thức của chiến dịch</External></p>
         <p><External href={official.mediaFolder}>Kho tư liệu nguồn của chiến dịch</External></p>
-        <div className="notice">Liên kết kho nguồn có thể yêu cầu quyền Drive. Website không tự động sao chép hoặc đồng bộ tất cả tệp từ Drive.</div>
+        <div className="notice">Một số tài liệu trên Google Drive cần được cấp quyền truy cập.</div>
       </>}
       {section==="an-toan-mang" && <>
         <h2>Nhận diện 5 nhóm nguy cơ</h2><div className="content-grid">{risks.map(r=><div className="info-card" key={r.title}><h3>{r.title}</h3><p>{r.body}</p></div>)}</div>

@@ -33,7 +33,9 @@ export default function HomePage() {
           {sections.filter(s=>s.path!=="/admin").map((s) => (
             <Link className="feature-card" href={s.path} key={s.path}>
               <span className="feature-icon" aria-hidden="true">{s.icon}</span>
-              <h3>{s.title}</h3><p>{s.description}</p><span className="card-link">Khám phá →</span>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+              <span className="card-link">{s.action} <span aria-hidden="true">→</span></span>
             </Link>
           ))}
         </div>
