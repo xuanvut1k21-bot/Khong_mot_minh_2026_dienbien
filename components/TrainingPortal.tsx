@@ -10,9 +10,6 @@ type Overview={
 };
 type Question={position:number;text:string;options:string[]};
 type Paper={attemptId:string;expiresAt:string;questions:Question[]};
-const DEFAULT_LESSONS:Array<Lesson>=Array.from({length:9},(_,i)=>({
-  number:i+1,title:null,url:null,published:false
-}));
 async function json(url:string,options?:RequestInit):Promise<any>{
   const response=await fetch(url,{credentials:"same-origin",cache:"no-store",...options});
   const data=await response.json().catch(()=>({}));
@@ -116,18 +113,32 @@ export function TrainingPortal(){
   }
 
   const view=overview;
+  if (!view) {
+    return error
+      ? <p className="notice notice-warning" role="alert">{error}</p>
+      : <p role="status">Đang tải chương trình tập huấn…</p>;
+  }
+
+  const lessons = view.lessons.filter((lesson): lesson is Lesson & { url: string } => lesson.published && !!lesson.url);
+  if (!lessons.length && !view.registered && !view.registrationOpen && !view.examOpen && !paper && !result) {
+    return <section>
+      <h2>Chương trình tập huấn</h2>
+      <p className="notice">Học liệu của 9 phiên tập huấn chưa được công bố. Bạn có thể dùng cẩm nang và các tài liệu trên để chuẩn bị buổi học.</p>
+      {error && <p role="alert">{error}</p>}
+      {note && <p role="status">{note}</p>}
+    </section>;
+  }
   return <div>
-    <h2>9 phiên học của chương trình</h2>
+    <h2>Học liệu tập huấn</h2>
+    <p>Đã công bố học liệu của {lessons.length}/{view.lessons.length} phiên.</p>
     <div className="content-grid">
-      {(view?.lessons??DEFAULT_LESSONS).map(lesson=>
+      {lessons.map(lesson=>
         <article className="info-card" key={lesson.number}>
           <span className="section-kicker">PHIÊN {lesson.number}</span>
-          <h3>{lesson.published?lesson.title:"Chưa công bố học liệu"}</h3>
-          {lesson.published&&lesson.url?
-            <a href={lesson.url} target="_blank" rel="noopener noreferrer">
-              Mở học liệu đã duyệt ↗
-            </a>:
-            <p>Đang chờ đối chiếu và phê duyệt tài liệu chính thức.</p>}
+          <h3>{lesson.title}</h3>
+          <a href={lesson.url} target="_blank" rel="noopener noreferrer">
+            Mở học liệu ↗
+          </a>
           {(lesson.number===1||lesson.number===9)&&
             <p>Khảo sát sau phiên {lesson.number}: {
               view?.surveysVerified.includes(lesson.number)?
@@ -135,7 +146,7 @@ export function TrainingPortal(){
                 "Chưa có xác nhận hoàn thành"
             }</p>}
           {(lesson.number===1||lesson.number===9) &&
-            lesson.published && view?.surveyLaunchAvailable[String(lesson.number) as "1"|"9"] &&
+            view.surveyLaunchAvailable[String(lesson.number) as "1"|"9"] &&
             <div>
               <img src={"/api/v1/training/surveys/"+lesson.number+"/qr"}
                 alt={"Mã QR dẫn tới khảo sát phiên "+lesson.number}
@@ -183,8 +194,7 @@ export function TrainingPortal(){
         </button>
       </form>:
       <div className="notice notice-warning">
-        Biểu mẫu đăng ký chưa kích hoạt. Cần thông báo bảo vệ dữ liệu,
-        cơ sở dữ liệu an toàn và quy trình tiếp nhận trước khi mở.
+        Chương trình chưa mở đăng ký.
       </div>}
 
     <h2>Bài kiểm tra cuối khóa</h2>

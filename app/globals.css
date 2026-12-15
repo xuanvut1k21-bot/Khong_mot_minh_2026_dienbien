@@ -202,6 +202,10 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
   .library-brand-card { grid-template-columns: 1fr; }
 }
 
+.classroom-resources h3 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.classroom-resources a > span { color: var(--blue); font-weight: 700; }
+.classroom-resources a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
 .training-handbook {
   display: grid;
   grid-template-columns: clamp(76px, 22%, 150px) minmax(0, 1fr);

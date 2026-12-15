@@ -120,6 +120,22 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
             <External href="https://gdnn-gdtx.edu.vn/tin-tuc/ke-hoach-hoat-dong/trien-khai-chien-dich-khong-mot-minh-nam-2026-ket-noi-khong-ton-thuong-111.html">Đọc hướng dẫn và công văn đính kèm</External>
           </section>
         </section>
+        <section aria-labelledby="classroom-resources">
+          <h2 id="classroom-resources">Chuẩn bị buổi học</h2>
+          <div className="content-grid classroom-resources">
+            {[
+              { href: "/lan-toa", title: "Khởi động với điệu nhảy Lướt Chạm", action: "Xem video mẫu và hướng dẫn" },
+              { href: "/an-toan-mang", title: "Thảo luận tình huống trên mạng", action: "Xem 5 nhóm nguy cơ và cách xử lý" },
+              { href: "/quiz", title: "Ôn tập bằng câu hỏi đố vui", action: "Chọn mức cơ bản hoặc cấp cao" },
+              { href: "/thu-vien", title: "Trang trí lớp học", action: "Tìm áp phích và bộ nhận diện" }
+            ].map(({ href, title, action }) => (
+              <Link key={href} href={href} className="feature-card">
+                <h3>{title}</h3>
+                <span>{action} <span aria-hidden="true">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <TrainingPortal />
       </>}
       {section==="thu-vien" && <>
