@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Question = { text: string; options: [string,string,string]; correct: number };
 
@@ -45,81 +45,142 @@ function shuffled<T>(input:T[]):T[] {
   return out;
 }
 
+type Answer = { question: Question; choice: number | null; points: number };
+const limit = 15000;
+
 export function QuizPractice() {
-  const [level,setLevel]=useState<"basic"|"advanced">("basic");
-  const [status,setStatus]=useState<"ready"|"playing"|"finished">("ready");
-  const [questions,setQuestions]=useState<Question[]>([]);
-  const [index,setIndex]=useState(0);
-  const [score,setScore]=useState(0);
-  const [missed,setMissed]=useState<Question[]>([]);
-  const [remaining,setRemaining]=useState(15);
-  const startAt=useRef(0);
-  const inFlight=useRef(false);
+  const [level, setLevel] = useState<"basic" | "advanced">("basic");
+  const [timed, setTimed] = useState(true);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [remaining, setRemaining] = useState(limit);
+  const [feedback, setFeedback] = useState(false);
+  const deadline = useRef(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const bank = level === "basic" ? basic : advanced;
+  const index = answers.length - (feedback ? 1 : 0);
+  const current = questions[index];
+  const missed = answers.filter(answer => answer.choice !== answer.question.correct);
+  const score = answers.reduce((sum, answer) => sum + answer.points, 0);
+  const total = questions.length;
 
-  const next=useCallback((answer:number)=>{
-    if(inFlight.current || status!=="playing")return;
-    inFlight.current=true;
-    const spent=Math.min(15000,Math.max(0,Date.now()-startAt.current));
-    const question=questions[index];
-    if(answer===question.correct && spent<15000){
-      setScore(old=>old+(spent<=5000?3:spent<=10000?2:1));
+  function begin(items: Question[], withTimer: boolean) {
+    setTimed(withTimer);
+    setQuestions(shuffled(items));
+    setAnswers([]);
+    setFeedback(false);
+    setRemaining(limit);
+    deadline.current = Date.now() + limit;
+  }
+
+  useEffect(() => {
+    if (!total || feedback) return;
+    heading.current?.focus({ preventScroll: true });
+    panel.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [questions, index, feedback, total]);
+
+  useEffect(() => {
+    if (!timed || !current) return;
+    const timer = window.setInterval(() => {
+      const left = Math.max(0, deadline.current - Date.now());
+      setRemaining(left);
+      if (left === 0) {
+        deadline.current = Date.now() + limit;
+        setAnswers(previous => previous.length === index
+          ? [...previous, { question: current, choice: null, points: 0 }]
+          : previous);
+        setRemaining(limit);
+      }
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [current, index, timed]);
+
+  function choose(option: number) {
+    if (feedback) return;
+    const left = deadline.current - Date.now();
+    const choice = timed && left <= 0 ? null : option;
+    const points = choice !== current.correct ? 0 : !timed ? 1 : left >= 10000 ? 3 : left >= 5000 ? 2 : 1;
+    setAnswers(previous => previous.length === index
+      ? [...previous, { question: current, choice, points }]
+      : previous);
+    if (timed) {
+      deadline.current = Date.now() + limit;
+      setRemaining(limit);
+    } else {
+      setFeedback(true);
     }
-    else setMissed(previous=>[...previous,question]);
-    if(index>=questions.length-1){setStatus("finished");}
-    else{startAt.current=Date.now();setIndex(old=>old+1);}
-    setTimeout(()=>{inFlight.current=false;},0);
-  },[index,questions,status]);
-
-  useEffect(()=>{
-    if(status!=="playing")return;
-    const timer=setInterval(()=>{
-      const left=Math.max(0,15000-(Date.now()-startAt.current));
-      setRemaining(left/1000);
-      if(left<=0)next(-1);
-    },100);
-    return ()=>clearInterval(timer);
-  },[status,index,next]);
-
-  function begin(){
-    setQuestions(shuffled(level==="basic"?basic:advanced));
-    setIndex(0);setScore(0);setMissed([]);setRemaining(15);
-    inFlight.current=false;startAt.current=Date.now();setStatus("playing");
   }
 
   return (
     <section className="content-section">
       <h2>Luyện tập an toàn mạng</h2>
-      <div className="notice notice-warning"><strong>Bản chơi thử:</strong> Điểm chỉ hiển thị trên thiết bị của bạn. Lượt luyện tập không dùng để xếp hạng hay trao quà.</div>
-      <div className="demo-panel">
-        {status==="ready" && <>
-          <label className="field">Chọn mức độ
-            <select value={level} onChange={e=>setLevel(e.target.value as "basic"|"advanced")}>
-              <option value="basic">Cơ bản</option><option value="advanced">Cấp cao</option>
+      <div className="demo-panel quiz-panel" ref={panel}>
+        {!total ? <>
+          <label className="field">Mức độ
+            <select value={level} onChange={event => setLevel(event.target.value === "basic" ? "basic" : "advanced")}>
+              <option value="basic">Cơ bản</option>
+              <option value="advanced">Cấp cao</option>
             </select>
           </label>
-          <p>15 câu hỏi, mỗi câu 15 giây. Trả lời đúng trong 5 giây được 3 điểm; trong 10 giây được 2 điểm; còn lại trong hạn được 1 điểm.</p>
-          <button className="button button-blue" onClick={begin}>Bắt đầu chơi thử</button>
-        </>}
-        {status==="playing" && questions[index] && <>
-          <div className="meta-row"><span>Câu {index+1}/15 · {score}/45 điểm</span><span aria-live="off">{remaining.toFixed(1)} giây</span></div>
-          <div className="progress"><span style={{width:Math.max(0,remaining/15*100)+"%"}} /></div>
-          <h3 className="quiz-question">{questions[index].text}</h3>
-          {questions[index].options.map((option,i)=><button className="quiz-answer" onClick={()=>next(i)} key={i}>{String.fromCharCode(65+i)}. {option}</button>)}
-        </>}
-        {status==="finished" && <>
-          <h3 className="quiz-question">Hoàn thành lượt chơi thử!</h3>
-          <p className="quiz-leaderboard-score">Điểm: {score}/45</p>
-          <p>Bạn trả lời đúng {questions.length-missed.length}/{questions.length} câu.</p>
-          {missed.length>0 && <details>
-            <summary>Xem đáp án cho {missed.length} câu sai hoặc hết giờ</summary>
-            <ol>{missed.map(question=><li key={question.text}>
-              <p><strong>{question.text}</strong><br />{question.options[question.correct]}</p>
-            </li>)}</ol>
+          <label className="field">Cách chơi
+            <select value={timed ? "timed" : "practice"} onChange={event => setTimed(event.target.value === "timed")}>
+              <option value="timed">Thử thách 15 giây</option>
+              <option value="practice">Luyện tập không giới hạn thời gian</option>
+            </select>
+          </label>
+          <p>{bank.length} câu hỏi. {timed
+            ? "Mỗi câu có 15 giây. Trả lời đúng trong 5 giây đầu được 3 điểm, trong 5 giây tiếp theo được 2 điểm, sau đó được 1 điểm."
+            : "Bạn có thể đọc kỹ từng câu và xem đáp án ngay sau khi chọn."}</p>
+          <button className="button button-blue" onClick={() => begin(bank, timed)}>Bắt đầu</button>
+        </> : current ? <>
+          <div className="meta-row">
+            <span>Câu {index + 1}/{total}</span>
+            {timed && <span role="timer">{Math.ceil(remaining / 1000)} giây</span>}
+          </div>
+          <div className="progress" aria-hidden="true">
+            <span style={{ width: (timed ? remaining / limit : (index + 1) / total) * 100 + "%" }} />
+          </div>
+          <h3 className="quiz-question" tabIndex={-1} ref={heading}>{current.text}</h3>
+          {current.options.map((option, i) => (
+            <button className="quiz-answer" disabled={feedback} key={i}
+              data-result={feedback ? i === current.correct ? "correct" : i === answers[index].choice ? "wrong" : undefined : undefined}
+              onClick={() => choose(i)}>
+              {String.fromCharCode(65 + i)}. {option}
+            </button>
+          ))}
+          {feedback ? <>
+            <p role="status">{answers[index].choice === current.correct
+              ? "Chính xác!"
+              : "Chưa đúng. Đáp án đúng là " + current.options[current.correct] + "."}</p>
+            <button className="button button-blue" autoFocus onClick={() => setFeedback(false)}>
+              {index + 1 === total ? "Xem kết quả" : "Câu tiếp theo"}
+            </button>
+          </> : timed && <p>{score}/{total * 3} điểm</p>}
+        </> : <>
+          <h3 className="quiz-question" tabIndex={-1} ref={heading}>Bạn trả lời đúng {total - missed.length}/{total} câu</h3>
+          {timed && <p className="quiz-leaderboard-score">{score}/{total * 3} điểm</p>}
+          {missed.length > 0 && <details className="quiz-review">
+            <summary>Xem lại {missed.length} câu sai hoặc hết giờ</summary>
+            <ol>{missed.map(({ question, choice }) => (
+              <li key={question.text}>
+                <strong>{question.text}</strong>
+                <p>{choice === null ? "Hết giờ" : "Bạn chọn “" + question.options[choice] + "”"}</p>
+                <p>Đáp án đúng <strong>{question.options[question.correct]}</strong></p>
+              </li>
+            ))}</ol>
           </details>}
-          <button className="button button-blue" onClick={begin}>Chơi lại</button>
-          <button className="button button-outline" style={{marginLeft:10}} onClick={()=>setStatus("ready")}>Đổi mức độ</button>
+          <div className="button-row">
+            {missed.length > 0 && <button className="button button-blue"
+              onClick={() => begin(missed.map(answer => answer.question), false)}>
+              Ôn {missed.length} câu không tính giờ
+            </button>}
+            <button className="button button-outline" onClick={() => begin(bank, timed)}>Chơi lại {bank.length} câu</button>
+            <button className="button button-outline" onClick={() => { setQuestions([]); setAnswers([]); }}>Đổi cách chơi</button>
+          </div>
         </>}
       </div>
+      <p>Điểm chỉ hiển thị trên thiết bị của bạn.</p>
     </section>
   );
 }

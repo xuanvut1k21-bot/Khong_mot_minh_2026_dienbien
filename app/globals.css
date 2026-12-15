@@ -269,3 +269,19 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .activity-story figure { margin: 1.5rem 0; }
 .activity-story img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .activity-story figcaption { margin-top: .5rem; color: var(--muted); }
+
+.quiz-panel { margin-inline: auto; scroll-margin-block: 1rem; }
+.quiz-panel .field { font-size: 1rem; }
+.quiz-panel select { width: 100%; min-width: 0; }
+.quiz-panel .button { font-size: 1rem; cursor: pointer; }
+.quiz-panel .quiz-answer:disabled { color: var(--ink); cursor: default; opacity: 1; }
+.quiz-panel [data-result="correct"] { background: #e0f6eb; border-color: #18764e; }
+.quiz-panel [data-result="wrong"] { background: #fff0eb; border-color: #bd4226; }
+.quiz-review summary { padding-block: 12px; color: var(--blue); font-weight: 700; cursor: pointer; }
+.quiz-review ol { padding-left: 1.5rem; }
+.quiz-review li { padding-block: 12px; border-top: 1px solid var(--line); }
+.quiz-review p { margin: 6px 0; }
+@media (max-width: 650px) {
+  .quiz-panel { padding: 16px; }
+  .quiz-panel .button { width: 100%; }
+}
