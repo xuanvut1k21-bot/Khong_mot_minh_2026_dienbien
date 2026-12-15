@@ -285,3 +285,36 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
   .quiz-panel { padding: 16px; }
   .quiz-panel .button { width: 100%; }
 }
+
+.resource-search { display: block; font-weight: 700; }
+.resource-search input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #8794b5;
+  border-radius: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  background: white;
+}
+.resource-filters, .resource-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.resource-filters button, .resource-count button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 24px;
+  background: white;
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+.resource-filters button[aria-pressed="true"] { color: white; background: var(--blue); }
+.resource-count { min-height: 56px; justify-content: space-between; }
+.resource-count button { padding-inline: 4px; background: transparent; border: 0; text-decoration: underline; }
+.library-resources h3 { font-size: 1.125rem; }
+@media (max-width: 480px) {
+  .handbook-card { grid-template-columns: 1fr; }
+  .handbook-cover img { max-height: 190px; }
+  .handbook-details { padding: 18px; }
+}

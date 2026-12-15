@@ -13,6 +13,7 @@ import { sections, official, risks } from "@/lib/site";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { QuizPractice } from "@/components/QuizPractice";
 import { PublishedActivities } from "@/components/PublishedActivities";
+import { ResourceLibrary } from "@/components/ResourceLibrary";
 import { ApprovedMedia } from "@/components/ApprovedMedia";
 import { TrainingPortal } from "@/components/TrainingPortal";
 
@@ -76,13 +77,14 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       {section==="cam-nang" && <>
         <div className="content-grid handbook-grid">
           {[
-            {title: "Cẩm nang truyền thông", cover: mediaCover, href: official.mediaHandbook},
-            {title: "Cẩm nang giáo dục", cover: educationCover, href: official.educationHandbook}
-          ].map(({title, cover, href}) => (
+            {title: "Cẩm nang truyền thông", purpose: "Dành cho người chuẩn bị bài tuyên truyền và hoạt động hưởng ứng.", cover: mediaCover, href: official.mediaHandbook},
+            {title: "Cẩm nang giáo dục", purpose: "Dành cho giáo viên chuẩn bị buổi học về an toàn trên mạng.", cover: educationCover, href: official.educationHandbook}
+          ].map(({title, purpose, cover, href}) => (
             <a className="handbook-card" href={href} target="_blank" rel="noopener noreferrer" key={href}>
               <div className="handbook-cover"><Image src={cover} alt="" unoptimized /></div>
               <div className="handbook-details">
                 <h2>{title}</h2>
+                <p>{purpose}</p>
                 <span>Đọc bản PDF trên Google Drive ↗</span>
               </div>
             </a>
@@ -140,25 +142,13 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       </>}
       {section==="thu-vien" && <>
         <h2>Kho tài liệu truyền thông</h2>
-        <a className="library-brand-card" href={official.brand}>
-          <Image src={localKeyVisual} alt="" unoptimized />
-          <div><h3>Bộ nhận diện chiến dịch</h3><span>Mở hình chủ đạo dành cho địa phương ↗</span></div>
-        </a>
-        <div className="content-grid library-resources">
-          {[
-            {title: "Infographic và poster", href: "https://khongmotminh.vn/#tai-lieu", action: "Xem tài liệu trên website chiến dịch"},
-            {title: "Video truyền thông", href: "/lan-toa", action: "Xem video mẫu và hướng dẫn Lướt Chạm"},
-            {title: "Cẩm nang và học liệu", href: "/cam-nang", action: "Đọc cẩm nang truyền thông và giáo dục"},
-            {title: "Đại sứ chiến dịch", href: "https://khongmotminh.vn/#dai-su", action: "Gặp gỡ các đại sứ Không Một Mình"},
-            {title: "Ảnh hoạt động tại Điện Biên", href: "/hoat-dong", action: "Xem hoạt động đã công bố"}
-          ].map(({title, href, action}) => (
-            <Link className="feature-card" key={href} href={href}>
-              <h3>{title}</h3><span>{action} →</span>
-            </Link>
-          ))}
-        </div>
+        <ResourceLibrary>
+          <a className="library-brand-card" href={official.brand}>
+            <Image src={localKeyVisual} alt="" unoptimized />
+            <div><h3>Bộ nhận diện chiến dịch</h3><span>Mở hình chủ đạo dành cho địa phương ↗</span></div>
+          </a>
+        </ResourceLibrary>
         <ApprovedMedia />
-        <p><External href="https://khongmotminh.vn/#tai-lieu">Tài liệu trên website chính thức của chiến dịch</External></p>
         <p><External href={official.mediaFolder}>Kho tư liệu nguồn của chiến dịch</External></p>
         <div className="notice">Một số tài liệu trên Google Drive cần được cấp quyền truy cập.</div>
       </>}

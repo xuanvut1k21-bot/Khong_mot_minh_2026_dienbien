@@ -2,10 +2,10 @@ import { getApprovedMedia } from "@/lib/server/public-content";
 import { isDatabaseConfigured } from "@/lib/server/db";
 
 export async function ApprovedMedia() {
-  if (!isDatabaseConfigured()) return <div className="empty-state">Chưa cấu hình cơ sở dữ liệu Thư viện. Có thể xem tài nguyên nguồn qua liên kết Drive chính thức bên dưới.</div>;
+  if (!isDatabaseConfigured()) return null;
   try {
     const data = await getApprovedMedia();
-    if (!data.items.length) return <div className="empty-state">Chưa có tài nguyên đã duyệt để công bố.</div>;
+    if (!data.items.length) return null;
     return <div className="content-grid" aria-label="Tài nguyên truyền thông đã duyệt">
       {data.items.map(item => <article className="info-card" key={item.id}>
         <span className="section-kicker">{item.category}</span>
@@ -21,6 +21,6 @@ export async function ApprovedMedia() {
       </article>)}
     </div>;
   } catch {
-    return <div className="notice notice-warning" role="status">Thư viện hiện không khả dụng.</div>;
+    return <div className="notice notice-warning" role="status">Tạm thời chưa tải được tài liệu bổ sung từ các đơn vị.</div>;
   }
 }
